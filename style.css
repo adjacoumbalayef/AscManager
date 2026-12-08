@@ -1,0 +1,1249 @@
+/* =========================================================
+   ASC MANAGER CAMBERENE
+   Design moderne : vert, jaune, blanc et gris
+   Compatible avec les pages PHP du projet
+========================================================= */
+/* ==================== 1. VARIABLES ==================== */
+:root {
+    --vert: #176b43;
+    --vert-fonce: #104c30;
+    --vert-clair: #e8f5ed;
+    --vert-moyen: #2b8a57;
+    --jaune: #f5c542;
+    --jaune-clair: #fff7d6;
+    --blanc: #ffffff;
+    --fond: #f4f7f5;
+    --gris: #68736d;
+    --gris-clair: #e5eae7;
+    --gris-fonce: #37423b;
+    --rouge: #c62828;
+    --rouge-clair: #fdeaea;
+    --bleu: #2165b5;
+    --bleu-clair: #eaf2ff;
+    --orange: #b86a08;
+    --orange-clair: #fff0dc;
+    --ombre: 0 5px 18px rgba(20, 70, 42, 0.07);
+    --ombre-forte: 0 10px 28px rgba(20, 70, 42, 0.13);
+    --rayon: 14px;
+    --transition: all 0.25s ease;
+}
+/* ==================== 2. RESET GÉNÉRAL ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--gris-fonce);
+    background: var(--fond);
+}
+h1,
+h2,
+h3,
+h4 {
+    color: var(--vert-fonce);
+    line-height: 1.35;
+}
+h1 {
+    font-size: 28px;
+    font-weight: 750;
+}
+h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+h3 {
+    font-size: 17px;
+    font-weight: 700;
+}
+p {
+    margin-bottom: 10px;
+}
+a {
+    color: var(--vert);
+    text-decoration: none;
+    transition: var(--transition);
+}
+a:hover {
+    color: var(--vert-fonce);
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+}
+::selection {
+    color: var(--blanc);
+    background: var(--vert);
+}
+/* ==================== 3. STRUCTURE PRINCIPALE ==================== */
+.application {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+.contenu-application {
+    flex: 1;
+    min-width: 0;
+    margin-left: 255px;
+    display: flex;
+    flex-direction: column;
+}
+.contenu-principal {
+    flex: 1;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px;
+}
+.contenu-page {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+/* ==================== 4. MENU LATÉRAL ==================== */
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000;
+    width: 255px;
+    padding: 22px 15px;
+    overflow-y: auto;
+    color: var(--blanc);
+    background: linear-gradient(180deg, var(--vert-fonce), var(--vert));
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.08);
+}
+.logo-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 5px 5px 24px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.17);
+}
+.logo-menu img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--blanc);
+}
+.logo-menu h2,
+.logo-menu h3,
+.logo-menu p {
+    color: var(--blanc);
+}
+.logo-menu h2 {
+    font-size: 17px;
+}
+.logo-menu p {
+    margin: 0;
+    font-size: 11px;
+    opacity: 0.8;
+}
+.menu-lateral nav,
+.navigation-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.menu-lateral nav a,
+.navigation-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.menu-lateral nav a:hover,
+.navigation-menu a:hover {
+    color: var(--blanc);
+    background: rgba(255, 255, 255, 0.13);
+    transform: translateX(3px);
+}
+.menu-lateral nav a.actif,
+.navigation-menu a.actif {
+    color: var(--vert-fonce);
+    background: var(--jaune);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.menu-lateral .separateur-menu {
+    height: 1px;
+    margin: 12px 4px;
+    background: rgba(255, 255, 255, 0.18);
+}
+/* ==================== 5. BARRE SUPÉRIEURE ==================== */
+.barre-haute {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 70px;
+    padding: 15px 28px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--gris-clair);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+}
+.barre-haute h1,
+.barre-haute h2 {
+    margin: 0;
+    font-size: 19px;
+}
+.barre-haute p {
+    margin: 0;
+    color: var(--gris);
+    font-size: 12px;
+}
+.profil-utilisateur {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.avatar-utilisateur {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--blanc);
+    background: var(--vert);
+    font-weight: 700;
+}
+/* ==================== 6. TITRES ET EN-TÊTES ==================== */
+.entete-page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+.entete-page h1 {
+    margin-bottom: 5px;
+}
+.entete-page p {
+    margin: 0;
+    color: var(--gris);
+}
+.bienvenue {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: var(--rayon);
+    color: var(--blanc);
+    background: linear-gradient(120deg, var(--vert-fonce), var(--vert-moyen));
+    box-shadow: var(--ombre);
+}
+.bienvenue::after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    top: -70px;
+    width: 210px;
+    height: 210px;
+    border: 30px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.bienvenue h1,
+.bienvenue h2 {
+    position: relative;
+    z-index: 1;
+    color: var(--blanc);
+    margin-bottom: 8px;
+}
+.bienvenue p {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+}
+.bandeau-page {
+    padding: 20px 24px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--jaune);
+    border-radius: 10px;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+.bandeau-page h1,
+.bandeau-page h2 {
+    margin-bottom: 5px;
+}
+.bandeau-page p {
+    margin: 0;
+    color: var(--gris);
+}
+/* ==================== 7. CARTES ET STATISTIQUES ==================== */
+.carte {
+    min-width: 0;
+    padding: 23px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(20, 70, 42, 0.06);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+    transition: var(--transition);
+}
+.carte > h2,
+.carte > h3 {
+    margin-bottom: 18px;
+}
+.carte:hover {
+    box-shadow: var(--ombre-forte);
+}
+.grille-statistiques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+.statistique {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid rgba(20, 70, 42, 0.06);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+    transition: var(--transition);
+}
+.statistique:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombre-forte);
+}
+.statistique::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--vert);
+}
+.statistique:nth-child(3n + 2)::before {
+    background: var(--jaune);
+}
+.statistique:nth-child(3n)::before {
+    background: var(--bleu);
+}
+.statistique p {
+    margin-bottom: 12px;
+    color: var(--gris);
+    font-size: 13px;
+    font-weight: 600;
+}
+.statistique h2 {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--vert-fonce);
+    font-size: clamp(20px, 2vw, 29px);
+    font-weight: 800;
+}
+.statistique .description {
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-size: 12px;
+    font-weight: 400;
+}
+.grille-cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.carte-lien {
+    display: block;
+    padding: 23px;
+    border: 1px solid var(--gris-clair);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+    transition: var(--transition);
+}
+.carte-lien:hover {
+    border-color: var(--vert);
+    transform: translateY(-4px);
+    box-shadow: var(--ombre-forte);
+}
+.carte-lien h3 {
+    margin-bottom: 8px;
+}
+.carte-lien p {
+    margin: 0;
+    color: var(--gris);
+}
+/* ==================== 8. FORMULAIRES ==================== */
+.formulaire {
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--gris-clair);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+.formulaire h2,
+.formulaire h3 {
+    margin-bottom: 20px;
+}
+.grille-formulaire {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.groupe-formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin-bottom: 16px;
+}
+.groupe-formulaire label,
+.formulaire label {
+    color: var(--gris-fonce);
+    font-size: 13px;
+    font-weight: 700;
+}
+.groupe-formulaire input,
+.groupe-formulaire select,
+.groupe-formulaire textarea,
+.formulaire input,
+.formulaire select,
+.formulaire textarea,
+.filtres input,
+.filtres select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #d8e0da;
+    border-radius: 9px;
+    outline: none;
+    color: var(--gris-fonce);
+    background: #fff;
+    transition: var(--transition);
+}
+.groupe-formulaire input:focus,
+.groupe-formulaire select:focus,
+.groupe-formulaire textarea:focus,
+.formulaire input:focus,
+.formulaire select:focus,
+.formulaire textarea:focus,
+.filtres input:focus,
+.filtres select:focus {
+    border-color: var(--vert);
+    box-shadow: 0 0 0 3px rgba(23, 107, 67, 0.11);
+}
+.groupe-formulaire textarea,
+.formulaire textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+.groupe-formulaire small,
+.aide-formulaire {
+    color: var(--gris);
+    font-size: 12px;
+}
+.champ-complet {
+    grid-column: 1 / -1;
+}
+.actions-formulaire {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+/* ==================== 9. BOUTONS ==================== */
+.bouton,
+button.bouton,
+a.bouton,
+input[type="submit"].bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 41px;
+    padding: 10px 17px;
+    border: 1px solid var(--vert);
+    border-radius: 9px;
+    color: var(--blanc);
+    background: var(--vert);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: var(--transition);
+}
+.bouton:hover,
+button.bouton:hover,
+a.bouton:hover {
+    color: var(--blanc);
+    border-color: var(--vert-fonce);
+    background: var(--vert-fonce);
+    transform: translateY(-1px);
+}
+.bouton-secondaire {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 39px;
+    padding: 9px 15px;
+    border: 1px solid var(--gris-clair);
+    border-radius: 9px;
+    color: var(--gris-fonce);
+    background: var(--blanc);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+.bouton-secondaire:hover {
+    color: var(--vert-fonce);
+    border-color: var(--vert);
+    background: var(--vert-clair);
+}
+.bouton-jaune {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: 1px solid var(--jaune);
+    border-radius: 9px;
+    color: var(--vert-fonce);
+    background: var(--jaune);
+    font-weight: 700;
+    text-decoration: none;
+}
+.bouton-jaune:hover {
+    background: #e8b52c;
+}
+.bouton-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid var(--rouge);
+    border-radius: 8px;
+    color: var(--blanc);
+    background: var(--rouge);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.bouton-danger:hover {
+    color: var(--blanc);
+    background: #a51f1f;
+}
+.bouton-petit {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+button:disabled,
+.bouton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+}
+/* ==================== 10. FILTRES ET RECHERCHE ==================== */
+.filtres {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 18px;
+    margin-bottom: 22px;
+    border: 1px solid var(--gris-clair);
+    border-radius: 12px;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+.filtres .groupe-formulaire {
+    flex: 1 1 180px;
+    margin: 0;
+}
+.filtres label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 700;
+}
+/* ==================== 11. TABLEAUX ==================== */
+.tableau-conteneur {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 25px;
+    border: 1px solid var(--gris-clair);
+    border-radius: 12px;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+.tableau {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: var(--blanc);
+}
+.tableau th {
+    padding: 14px 15px;
+    color: var(--vert-fonce);
+    background: var(--vert-clair);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 2px solid #d6e8dc;
+}
+.tableau td {
+    padding: 13px 15px;
+    color: var(--gris-fonce);
+    border-bottom: 1px solid #edf0ed;
+    vertical-align: middle;
+}
+.tableau tbody tr {
+    transition: background 0.2s ease;
+}
+.tableau tbody tr:hover {
+    background: #f7fbf8;
+}
+.tableau tbody tr:last-child td {
+    border-bottom: none;
+}
+.tableau td form {
+    display: inline-flex;
+    margin: 2px;
+}
+.tableau td .bouton,
+.tableau td .bouton-secondaire,
+.tableau td .bouton-danger {
+    margin: 2px;
+}
+.tableau .actions {
+    min-width: 150px;
+    white-space: nowrap;
+}
+.tableau-vide {
+    padding: 30px;
+    color: var(--gris);
+    text-align: center;
+}
+/* ==================== 12. MESSAGES ==================== */
+.message {
+    padding: 14px 17px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.message-succes {
+    color: #17603a;
+    border-color: #b9e4c9;
+    background: #e8f7ed;
+}
+.message-erreur {
+    color: #9d2020;
+    border-color: #f2c1c1;
+    background: var(--rouge-clair);
+}
+.message-info {
+    color: #1c508d;
+    border-color: #c5d9f7;
+    background: var(--bleu-clair);
+}
+.message-avertissement {
+    color: #805000;
+    border-color: #f0d99a;
+    background: var(--jaune-clair);
+}
+/* ==================== 13. BADGES ET STATUTS ==================== */
+.badge,
+.statut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.badge-vert,
+.statut-actif,
+.statut-paye,
+.statut-termine {
+    color: #17603a;
+    background: #dff4e6;
+}
+.badge-rouge,
+.statut-inactif,
+.statut-annule {
+    color: #9d2020;
+    background: #fde5e5;
+}
+.badge-jaune,
+.statut-attente,
+.statut-programme {
+    color: #795300;
+    background: #fff0bd;
+}
+.badge-bleu,
+.statut-en-cours {
+    color: #1e5292;
+    background: #e1edff;
+}
+.badge-gris {
+    color: #4e5952;
+    background: #e9eeea;
+}
+/* ==================== 14. ÉLÉMENTS DE LISTE ==================== */
+.liste-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+}
+.liste-simple li {
+    padding: 13px 15px;
+    border: 1px solid var(--gris-clair);
+    border-radius: 9px;
+    background: var(--blanc);
+}
+.liste-simple li:last-child {
+    margin-bottom: 0;
+}
+.separateur {
+    height: 1px;
+    margin: 20px 0;
+    border: none;
+    background: var(--gris-clair);
+}
+/* ==================== 15. FINANCES ==================== */
+.resume-finances {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+.carte-finance {
+    padding: 22px;
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+.carte-finance p {
+    margin-bottom: 8px;
+    color: var(--gris);
+    font-weight: 600;
+}
+.carte-finance h2 {
+    overflow-wrap: anywhere;
+    font-size: 25px;
+}
+.montant-positif {
+    color: var(--vert);
+    font-weight: 800;
+}
+.montant-negatif {
+    color: var(--rouge);
+    font-weight: 800;
+}
+/* ==================== 16. REÇUS ET IMPRESSION ==================== */
+.recu {
+    width: 100%;
+    max-width: 760px;
+    padding: 30px;
+    margin: 0 auto 25px;
+    border: 1px solid var(--gris-clair);
+    border-radius: 12px;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+.recu-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--vert);
+}
+.recu-entete img {
+    max-width: 85px;
+    max-height: 85px;
+    object-fit: contain;
+}
+.recu-titre {
+    color: var(--vert-fonce);
+    font-size: 23px;
+    font-weight: 800;
+}
+.recu-ligne {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--gris-clair);
+}
+.recu-ligne span:first-child {
+    color: var(--gris);
+}
+.recu-total {
+    padding: 16px;
+    margin-top: 20px;
+    border-radius: 9px;
+    color: var(--vert-fonce);
+    background: var(--vert-clair);
+    font-size: 19px;
+    font-weight: 800;
+}
+.code-qr {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+}
+.code-qr img,
+.code-qr canvas {
+    max-width: 180px;
+    height: auto;
+}
+/* ==================== 17. PARTENAIRES ==================== */
+.page-partenaires .grille-statistiques {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.page-partenaires .statistique {
+    border-top: 3px solid var(--vert);
+}
+.page-partenaires .statistique:nth-child(even) {
+    border-top-color: var(--jaune);
+}
+.page-partenaires .carte {
+    margin-bottom: 24px;
+}
+.page-partenaires .tableau td {
+    vertical-align: top;
+}
+/* ==================== 18. DOCUMENTS ET MATÉRIELS ==================== */
+.grille-documents,
+.grille-materiels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+.carte-document,
+.carte-materiel {
+    padding: 20px;
+    border: 1px solid var(--gris-clair);
+    border-radius: 12px;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+    transition: var(--transition);
+}
+.carte-document:hover,
+.carte-materiel:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ombre-forte);
+}
+.carte-document h3,
+.carte-materiel h3 {
+    margin-bottom: 10px;
+}
+.carte-document p,
+.carte-materiel p {
+    color: var(--gris);
+}
+/* ==================== 19. ÉCOLE DE FOOT ==================== */
+.carte-eleve {
+    padding: 20px;
+    border: 1px solid var(--gris-clair);
+    border-radius: 12px;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+.carte-eleve h3 {
+    margin-bottom: 10px;
+}
+.information-eleve {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #edf0ed;
+}
+/* ==================== 20. RAPPORTS ==================== */
+.zone-rapport {
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid var(--gris-clair);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+.zone-rapport h2 {
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--gris-clair);
+}
+.graphique-conteneur {
+    width: 100%;
+    min-height: 280px;
+    overflow-x: auto;
+}
+/* ==================== 21. PARAMÈTRES ==================== */
+.parametres-grille {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.parametres-section {
+    padding: 23px;
+    border: 1px solid var(--gris-clair);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+.parametres-section h2 {
+    margin-bottom: 20px;
+}
+.apercu-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+.apercu-logo img {
+    width: 85px;
+    height: 85px;
+    padding: 5px;
+    border: 1px solid var(--gris-clair);
+    border-radius: 10px;
+    object-fit: contain;
+}
+/* ==================== 22. PAGINATION ==================== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0;
+}
+.pagination a,
+.pagination span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 7px 11px;
+    border: 1px solid var(--gris-clair);
+    border-radius: 8px;
+    background: var(--blanc);
+}
+.pagination a:hover,
+.pagination .actif {
+    color: var(--blanc);
+    border-color: var(--vert);
+    background: var(--vert);
+}
+/* ==================== 23. UTILITAIRES ==================== */
+.texte-vert {
+    color: var(--vert);
+}
+.texte-jaune {
+    color: #9a7100;
+}
+.texte-gris {
+    color: var(--gris);
+}
+.texte-rouge {
+    color: var(--rouge);
+}
+.texte-centre {
+    text-align: center;
+}
+.texte-droite {
+    text-align: right;
+}
+.texte-petit {
+    font-size: 12px;
+}
+.texte-gras {
+    font-weight: 800;
+}
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+.d-flex {
+    display: flex;
+}
+.align-center {
+    align-items: center;
+}
+.justify-between {
+    justify-content: space-between;
+}
+.flex-wrap {
+    flex-wrap: wrap;
+}
+.gap-1 { gap: 8px; }
+.gap-2 { gap: 16px; }
+.w-100 {
+    width: 100%;
+}
+.cache {
+    display: none !important;
+}
+/* ==================== 24. ADAPTATION TABLETTES ==================== */
+@media (max-width: 1100px) {
+    .contenu-application {
+        margin-left: 225px;
+    }
+    .menu-lateral {
+        width: 225px;
+    }
+    .contenu-principal {
+        padding: 22px;
+    }
+    .barre-haute {
+        padding: 14px 22px;
+    }
+    .grille-statistiques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* ==================== 25. ADAPTATION MOBILES ==================== */
+@media (max-width: 768px) {
+    .application {
+        display: block;
+    }
+    .menu-lateral {
+        position: relative;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 14px;
+    }
+    .logo-menu {
+        justify-content: flex-start;
+        padding-bottom: 14px;
+        margin-bottom: 12px;
+    }
+    .logo-menu img {
+        width: 45px;
+        height: 45px;
+    }
+    .menu-lateral nav,
+    .navigation-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+    .menu-lateral nav a,
+    .navigation-menu a {
+        padding: 10px;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+    .contenu-application {
+        margin-left: 0;
+        width: 100%;
+    }
+    .barre-haute {
+        position: relative;
+        padding: 14px 18px;
+    }
+    .contenu-principal {
+        padding: 18px 14px;
+    }
+    .bienvenue {
+        padding: 23px 20px;
+    }
+    .bienvenue h1 {
+        font-size: 23px;
+    }
+    .entete-page {
+        align-items: flex-start;
+    }
+    .entete-page h1 {
+        font-size: 24px;
+    }
+    .grille-statistiques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .statistique {
+        padding: 17px 14px;
+    }
+    .statistique h2 {
+        font-size: 20px;
+    }
+    .statistique p {
+        font-size: 12px;
+    }
+    .grille-formulaire,
+    .parametres-grille {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .formulaire,
+    .carte,
+    .zone-rapport,
+    .parametres-section {
+        padding: 18px;
+    }
+    .filtres {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .filtres .groupe-formulaire {
+        width: 100%;
+    }
+    .grille-cartes,
+    .grille-documents,
+    .grille-materiels {
+        grid-template-columns: 1fr;
+    }
+    .resume-finances {
+        grid-template-columns: 1fr;
+    }
+    .recu {
+        padding: 18px;
+    }
+    .recu-entete {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .recu-ligne {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+    .actions-formulaire {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .actions-formulaire .bouton,
+    .actions-formulaire .bouton-secondaire {
+        width: 100%;
+    }
+}
+/* ==================== 26. PETITS ÉCRANS ==================== */
+@media (max-width: 420px) {
+    body {
+        font-size: 13px;
+    }
+    .menu-lateral nav,
+    .navigation-menu {
+        grid-template-columns: 1fr;
+    }
+    .contenu-principal {
+        padding: 12px 10px;
+    }
+    .grille-statistiques {
+        grid-template-columns: 1fr;
+    }
+    .statistique {
+        padding: 17px;
+    }
+    .bienvenue {
+        padding: 20px 16px;
+    }
+    .bienvenue h1 {
+        font-size: 21px;
+    }
+    .entete-page h1 {
+        font-size: 22px;
+    }
+    .bouton,
+    .bouton-secondaire,
+    .bouton-jaune {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+/* ==================== 27. IMPRESSION ==================== */
+@media print {
+    body {
+        color: #000;
+        background: #fff;
+    }
+    .menu-lateral,
+    .barre-haute,
+    .filtres,
+    .actions-formulaire,
+    .bouton,
+    .bouton-secondaire,
+    .bouton-danger,
+    .ne-pas-imprimer {
+        display: none !important;
+    }
+    .contenu-application {
+        width: 100%;
+        margin: 0;
+    }
+    .contenu-principal {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        margin: 0;
+    }
+    .carte,
+    .recu,
+    .tableau-conteneur {
+        border: 1px solid #ccc;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+    .tableau {
+        min-width: 0;
+    }
+    .tableau th,
+    .tableau td {
+        padding: 7px;
+        color: #000;
+        font-size: 10px;
+    }
+    .recu {
+        max-width: none;
+        margin: 0;
+    }
+    a {
+        color: #000;
+        text-decoration: none;
+    }
+}
