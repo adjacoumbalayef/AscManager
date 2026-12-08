@@ -1,10 +1,37 @@
 # AscManager
 
+Webanwendung zur Verwaltung einer ASC (Sport- und Kulturverein) in Dakar.
+
+## Was macht das Projekt
+- Mitglieder hinzufügen und anzeigen
+- Verlauf anzeigen
+- Mitglied mit Bestätigung löschen
+- Verbindung mit PHP und MySQL
+
+## Verwendete Technologien
+- PHP
+- MySQL
+- HTML / CSS
+- XAMPP
+
+## Wie man das Projekt startet
+1. Ordner in C:/xampp/htdocs/ legen
+2. Apache und MySQL in XAMPP starten
+3. http://localhost/asc_manager öffnen
+
+Entwickelt von Adja Coumba Laye Fall.
+
+---
+
+## Version Française
+
+# AscManager
+
 Application web pour gérer une ASC (Association Sportive et Culturelle) à Dakar.
 
 ## Ce que fait le projet
 - Ajouter et afficher les membres
-- Afficher l'historique, les dépenses et les recettes
+- Afficher l'historique
 - Supprimer un membre avec confirmation
 - Connexion avec PHP et MySQL
 
