@@ -2,6 +2,10 @@
 
 Webanwendung zur Verwaltung einer ASC (Sport- und Kulturverein) in Dakar.
 
+# Blick
+<img width="1319" height="661" alt="am" src="https://github.com/user-attachments/assets/a1ad3ddc-ca49-4fdf-bda0-b54a4b862c12" />
+
+
 ## Was macht das Projekt
 - Mitglieder hinzufügen und anzeigen
 - Verlauf anzeigen
